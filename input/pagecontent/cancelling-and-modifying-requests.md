@@ -136,7 +136,7 @@ A Placer may accept that proposal by:
 
 ### Fulfiller Selection of a More Specific Service (Under Original Authority)
 
-Fulfillers, as specialists, may elect to perform a more specific service than what was originally requested by a Placer. For example, a protocolling radiologist may determine that a request for imaging should be performed as a specific procedure. The more specific service may or may not be of interest to the Placer. If the Fulfiller needs to surface the Request corresponding to the more specific service they will perform, they may create a new Request with Request.replaces referencing the Placer’s Request. 
+Fulfillers, as specialists, may elect to perform a more specific service than what was originally requested by a Placer. For example, a protocolling radiologist may determine that a request for imaging should be performed as a specific procedure. The more specific service may or may not be of interest to the Placer. If the Fulfiller needs to surface the Request corresponding to the more specific service they will perform, they may create a new Request with Request.basedOn referencing the Placer’s Request. 
 
 Any output generated from this new service may still be linked in the Task.output of the shared Coordination Task. Additionally, the output may be linked back to the original Request by following the chain of references.
 
