@@ -95,6 +95,14 @@ Examples:
 
 ### Access Controls 
 
+Actors in a RESTful exchange often wish to limit the set of resources that another actor may access (or the interactions they may initiate), with more granularity than what is provided with traditional OAuth 2.0 scopes. For example, a Placer may want a Fulfiller to access only the information related to the Requests that were sent to that Fulfiller.
+
+Ways to accomplish this include:
+* **Authorization hint:** senders of a notification may include an [authorization hint](https://build.fhir.org/ig/HL7/fhir-subscription-backport-ig/StructureDefinition-notification-authorization-hint.html), defined in the Subscriptions R5 Backport, that the recipient may redeem while requesting an access token. Its creator may use it to tailor the set of resources that the actor presenting it may access. For example, this can be used to limit a Service Provider to only obtaining information on patients for whom an authorization hint has been sent to them as part of a referral notification.
+* **SMART permission tickets:** a [SMART permission ticket](https://joshuamandel.com/smart-permission-tickets-wip/) is an authorization grant, signed by its issuer, that a client presents to obtain an access token limited to what the ticket allows. This specification is a work in progress.
+
+This guide does not require any specific mechanism.
+
 <figure>
 {%include share-outputs.svg%}
 </figure>

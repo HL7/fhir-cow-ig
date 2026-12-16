@@ -35,15 +35,6 @@ Examples include:
 ### Notifications:
 This guide uses the term notification to refer to any `push` mechanism by which a party becomes aware of a request. This should not be confused with `SubscriptionStatus` notifications in FHIR, although these are one valid option. A party may become aware of a request via a Messaging protocol, or by a patient informing that party of the request. This guide also makes a distinction between 'notifications' and the actual communication of information; in some cases a notification may simply inform a party that a Request has been created, but require that the party follow up via RESTful query for details, while in other cases a single exchange may contain both the notification and the information.
 
-### Managing Access by Fulfillers:
-
-As described in the Background section, actors in a RESTful exchange often wish to limit the set of resources that another actor may access (or the interactions they may initiate), with more granularity than what is provided with traditional OAuth 2.0 scopes. 
-
-This guide recommends two complementary options, though their use is optional within this IG:
-
-1. Actors may leverage [SMART v2 scopes](https://hl7.org/fhir/smart-app-launch/) to provide finer-grained control of what another actor may access. For example, a Placer may indicate that a Fulfiller can query only for resources of a particular category, such as ServiceRequests related to social care referrals or Observation resources related to Labs.
-2. Senders of a notification may include an [authorization hint](https://build.fhir.org/ig/HL7/fhir-subscription-backport-ig/StructureDefinition-notification-authorization-hint.html) that the recipient may redeem while requesting an access token. Such an authorization hint (also called an authorization_base in some specifications) may be used by its creator to tailor the set of resources the actor presenting the authorization hint may access. As an example, this can be used to limit a Service Provider to only obtaining information on patients for whom an authorization hint has been sent to them as part of a referral notification.  
-
 ### Sharing Content when Intermediaries are Present:
 
 While many examples in this guide assume direct communication between a Placer and Fulfiller, real-world workflows often involve intermediaries. For example, a clinician may send a specimen to a community lab, which in turn forwards it to a reference lab.
