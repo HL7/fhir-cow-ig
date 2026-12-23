@@ -18,7 +18,7 @@ Description: "Minimum expectations for a SubscriptionStatus resource when used f
 * parameter[notificationEvent].part[eventFocus].name = "focus" (exactly)
 * parameter[notificationEvent].part[eventFocus].name ^short = "Slice discriminator: the event focus"
 * parameter[notificationEvent].part[eventFocus].value[x] 1..1 MS
-* parameter[notificationEvent].part[eventFocus].value[x] only Reference (CoordinationTask)
+* parameter[notificationEvent].part[eventFocus].value[x] only Reference (FulfillmentTask)
 * parameter[type].valueCode from OrderNotificationStatusType
 
 
@@ -77,14 +77,14 @@ Description: "Minimum expectations for a MessageHeader resource when used for Cl
 * ^experimental = false
 * ^date = "2025-03-03"
 * focus 1..1 MS
-* focus only Reference(coordination-task)
+* focus only Reference(fulfillment-task)
 * eventCoding from MessageHeaderEventCodes (extensible)
 
 
-Profile: CoordinationTask
+Profile: FulfillmentTask
 Parent: Task
-Id: coordination-task
-Title: "Coordination Task"
+Id: fulfillment-task
+Title: "Fulfillment Task"
 Description: "Minimum expectations for a Task resource when created or updated for the purpose of managing the workflow for performing a request. This profile is used to describe the 'please fulfill' request from either a known performer, or by one who is yet to be determined. The information is obtained RESTfully by the recipient either via polling, or as the result of a subscription notification about the existence of the Task resource"
 * ^version = "1.0.0"
 * ^status = #active
@@ -143,9 +143,9 @@ Description: "A task to indicate a Placer-initiated cancellation of a request fu
 * code = http://hl7.org/fhir/CodeSystem/task-code#abort
 //* status = #requested
 * focus 1..1 MS 
-  * ^short = "This can only reference the CoordinationTask"
-  * ^definition = "The Coordination Task that the Placer requests the Filler to cancel. To request a change of status of a Request resource, use an Order Change Request Task."
-* focus only Reference(CoordinationTask)
+  * ^short = "This can only reference the FulfillmentTask"
+  * ^definition = "The Fulfillment Task that the Placer requests the Filler to cancel. To request a change of status of a Request resource, use an Order Change Request Task."
+* focus only Reference(FulfillmentTask)
 
 
 Profile: OrderChangeRequestTask

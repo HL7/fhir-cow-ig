@@ -7,7 +7,7 @@
 <artifactPageExtension value="-mappings"/>
 <artifact id="SearchParameter/activity-resource" key="SearchParameter-activity-resource" name="ActivityResource"/>
 <artifact id="Task/cow-authorization-cancellation-task-example" key="Task-cow-authorization-cancellation-task-example" name="COW Authorization Cancellation Task"/>
-<artifact id="Task/cow-coordination-task-example" key="Task-cow-coordination-task-example" name="COW Coordination Task"/>
+<artifact id="Task/cow-fulfillment-task-example" key="Task-cow-fulfillment-task-example" name="COW Fulfillment Task"/>
 <artifact id="Task/cow-cancellation-task-example" key="Task-cow-cancellation-task-example" name="COW Fulfillment Cancellation Task"/>
 <artifact id="StructureDefinition/cow-message-header" key="StructureDefinition-cow-message-header" name="COW Message Header"/>
 <artifact id="MessageHeader/cow-message-header-example" key="MessageHeader-cow-message-header-example" name="COW MessageHeader Example"/>
@@ -26,7 +26,7 @@
 <artifact id="ValueSet/business-status" key="ValueSet-business-status" name="Clinical Orders Workflow Business Status Codes"/>
 <artifact id="ValueSet/cow-task-code" key="ValueSet-cow-task-code" name="Clinical Orders Workflow Task Code Value Set"/>
 <artifact id="CodeSystem/cow-task-code" key="CodeSystem-cow-task-code" name="Clinical Orders Workflow Task Codes"/>
-<artifact id="StructureDefinition/coordination-task" key="StructureDefinition-coordination-task" name="Coordination Task"/>
+<artifact id="StructureDefinition/fulfillment-task" key="StructureDefinition-fulfillment-task" name="Fulfillment Task"/>
 <artifact id="ActorDefinition/filler" key="ActorDefinition-filler" name="Fulfiller"/>
 <artifact id="StructureDefinition/cancellation-request-task" key="StructureDefinition-cancellation-request-task" name="Fulfillment Cancellation Request Task"/>
 <artifact id="SearchParameter/group-or-identifier" key="SearchParameter-group-or-identifier" name="GroupOrIdentifier"/>

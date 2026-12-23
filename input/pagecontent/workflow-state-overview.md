@@ -28,11 +28,11 @@ These are possible states, not a sequence of states nor an exhaustive list. For 
 
 | Workflow State to Represent | Request resource representation |Task resource representation | Event resources representation | Descriptions |
 | ----------------------------- | -----------------------------| -----------------------------| -----------------------------| -----------------------------| 
-| Placer cancelled the Coordination Task | Request:<br>- Status: revoked<br>- Intent: order | Coordination Task:<br>- Status: cancelled<br>- Code: fulfill<br>- Intent: order<br>- Focus: [the Request] | *Not relevant* | |
-| Placer requested cancellation | Request:<br>- Status: revoked<br>- Intent: order | Coordination Task:<br>- Status: in-progress (MAY be on-hold)<br><br>Fulfillment Cancellation Request Task:<br>- Status: requested<br>- Code: abort<br>- Focus: [the Coordination Task] | *Not relevant* | |
+| Placer cancelled the Fulfillment Task | Request:<br>- Status: revoked<br>- Intent: order | Fulfillment Task:<br>- Status: cancelled<br>- Code: fulfill<br>- Intent: order<br>- Focus: [the Request] | *Not relevant* | |
+| Placer requested cancellation | Request:<br>- Status: revoked<br>- Intent: order | Fulfillment Task:<br>- Status: in-progress (MAY be on-hold)<br><br>Fulfillment Cancellation Request Task:<br>- Status: requested<br>- Code: abort<br>- Focus: [the Fulfillment Task] | *Not relevant* | |
 | Fulfiller declined | Request:<br>- Status: active<br>- Intent: order | Task:<br>- Status: rejected<br>- Performer: [specified]<br>- Code: fulfill<br>- Intent: order | *Not relevant* | |
 | Fulfiller unable to perform | Request:<br>- Status: active<br>- Intent: order | Task:<br>- Status: failed<br>- Performer: [specified]<br>- Code: fulfill<br>- Intent: order | *Not relevant* | |
-| Fulfiller requested cancellation of the Request | Request:<br>- Status: active<br>- Intent: order | Coordination Task:<br>- Status: rejected / cancelled / failed<br><br>Fulfillment Cancellation Request Task:<br>- Status: requested<br>- Code: abort<br>- Focus: [the Request] | *Not relevant* | |
+| Fulfiller requested cancellation of the Request | Request:<br>- Status: active<br>- Intent: order | Fulfillment Task:<br>- Status: rejected / cancelled / failed<br><br>Fulfillment Cancellation Request Task:<br>- Status: requested<br>- Code: abort<br>- Focus: [the Request] | *Not relevant* | |
 | Fulfiller declined with a proposed alternative | Original Request:<br>- Status: active<br>- Intent: order<br><br>Proposed Request:<br>- Status: active<br>- Intent: proposal | Task:<br>- Status: rejected<br>- StatusReason: alternative proposal<br>- Focus: [the original Request]<br>- 0..* Output: [the proposed Request] | *Not relevant* | |
 {: .grid .table-striped}
 

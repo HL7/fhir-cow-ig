@@ -14,15 +14,15 @@ Description: "Example of a COW subscription notification status"
 * parameter[notificationEvent].name = "notification-event"
 * parameter[notificationEvent].part[eventNumber].name = "event-number"
 * parameter[notificationEvent].part[eventNumber].valueString = "3323"
-* parameter[notificationEvent].part[eventFocus].valueReference = Reference(COWCoordinationTask)
+* parameter[notificationEvent].part[eventFocus].valueReference = Reference(COWFulfillmentTask)
 * parameter[notificationEvent].part[eventTimestamp].valueInstant = "2025-03-28T15:44:18.1882432-05:00"
 
-Instance:    COWCoordinationTask
-InstanceOf:  CoordinationTask
+Instance:    COWFulfillmentTask
+InstanceOf:  FulfillmentTask
 Usage:       #example
-Title:       "COW Coordination Task"
-Description: "Example of a COW 'please fulfill' coordination task"
-* id                  = "cow-coordination-task-example"
+Title:       "COW Fulfillment Task"
+Description: "Example of a COW 'please fulfill' Fulfillment Task"
+* id                  = "cow-fulfillment-task-example"
 * identifier.value    = "f085e001-2e55-4ae0-aa1b-f5e17ec42d91"
 * identifier.system   = "https://placer.example.org/cpoe"
 * status              = #in-progress
@@ -62,7 +62,7 @@ Description: "Example of a COW cancellation task created by the Placer in order 
 * status              = #requested
 * intent              = #order
 * code                = http://hl7.org/fhir/CodeSystem/task-code#abort
-* focus               = Reference(COWCoordinationTask)
+* focus               = Reference(COWFulfillmentTask)
 
 Instance:    COWAuthorizationCancellationTask
 InstanceOf:  OrderChangeRequestTask
@@ -166,4 +166,4 @@ Description: "COW example of a message header for an order update"
 * id       = "cow-message-header-example"
 * eventCoding       = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update
 * source.endpoint   = "https://placer.example.org/fhir/$processAck"
-* focus = Reference(COWCoordinationTask)
+* focus = Reference(COWFulfillmentTask)

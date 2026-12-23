@@ -9,7 +9,7 @@ This guide requires that in circumstances where FHIR servers are prevalent and w
 
 A Request resource SHALL only ever be directly modified by the party which instantiated that resource. 
 
-In such circumstances, the shared coordinating Task used by both the Placer and Fulfiller may be hosted on either the Placer’s FHIR server or the Fulfiller's FHIR server as the circumstances demand. Trading partners must decide as part of their pre-coordinated activity where the shared status-tracking Task will be hosted.
+In such circumstances, the shared Fulfillment Task used by both the Placer and Fulfiller may be hosted on either the Placer’s FHIR server or the Fulfiller's FHIR server as the circumstances demand. Trading partners must decide as part of their pre-coordinated activity where the shared status-tracking Task will be hosted.
  
 As general guidance, this guide recommends that [Request resource].replaces be used when one Request replaces another and use of Request resources and Tasks  with an intent of “Proposal” when one actor would like to suggest that the other authorize an action.
 
@@ -19,13 +19,13 @@ As general guidance, this guide recommends that [Request resource].replaces be u
 This is equivalent to the normal flow through the step that an intended performer has been selected. In this flow, a Placer sends a cancellation request to the Fulfiller via a [Fulfillment Cancellation Request Task](StructureDefinition-cancellation-request-task.html) - having a status of “Requested” and a code of “Abort”. This satisfies a requirement of the FHIR Task State Machine that a task may not move from in-progress to cancelled. 
 
 
-Usually, until the Fulfiller begins work (indicated by updating the Coordination Task to a status of in-progress), the Placer may cancel that request by directly updating the Coordination `Task.status` to cancelled. In some cases the Placer may be allowed to directly update the Coordination `Task.status` to cancelled even after the work has started; this is valid from a FHIR Workflow perspective. Parties MAY determine by business agreement when there should be agreement or other coordination involved in cancelling the fulfillment of a request. This can be managed using a Fulfillment Cancellation Request Task, with `.code` set to `abort`, a `.status` of `requested`, and the original Coordination Task in focus.
+Usually, until the Fulfiller begins work (indicated by updating the Fulfillment Task to a status of in-progress), the Placer may cancel that request by directly updating the Coordination `Task.status` to cancelled. In some cases the Placer may be allowed to directly update the Coordination `Task.status` to cancelled even after the work has started; this is valid from a FHIR Workflow perspective. Parties MAY determine by business agreement when there should be agreement or other coordination involved in cancelling the fulfillment of a request. This can be managed using a Fulfillment Cancellation Request Task, with `.code` set to `abort`, a `.status` of `requested`, and the original Fulfillment Task in focus.
 
 Downstream specification authors are expected to determine what mechanism, if any, will be used to communicate a request to cancel fulfillment, or whether there is a workflow inflection point past which a Fulfillment Cancellation Request Task should be used.
 
 If the Placer and the Fulfiller attempt to update `Task.status` at nearly the same time, this can be handled via HTTP status codes and OperationOutcomes that indicate to a party that their attempt to update the Task (via HTTP PUT) was unsuccessful.
 
-The filler may accept or reject that Cancellation by updating the Fulfillment Cancellation Request Task.status to Accepted or Rejected, and they MAY update the status of the Coordination Task as well.   
+The filler may accept or reject that Cancellation by updating the Fulfillment Cancellation Request Task.status to Accepted or Rejected, and they MAY update the status of the Fulfillment Task as well.   
 
 <figure>
 {%include cancelation-when-in-progress-example-task-at-fulfiller.svg%}
@@ -36,24 +36,24 @@ Request Resource
     * id: Request1
     * Status: revoked
 
-1..* Coordination Task:
+1..* Fulfillment Task:
     * id: task1
     * Status: cancelled
     * Code: fulfill
     * Intent: order
     * Focus: Request1
 ```
-Note that this guide makes no requirements around whether a Placer may cancel the ServiceRequest. This guide does not require that the Placer first check the status of the Coordination Task before cancelling the Request. Such requirements may be imposed via business agreements. Placers SHALL create or update a Coordination Task to indicate cancellation, in  addition to updating the ServiceRequest.status. 
+Note that this guide makes no requirements around whether a Placer may cancel the ServiceRequest. This guide does not require that the Placer first check the status of the Fulfillment Task before cancelling the Request. Such requirements may be imposed via business agreements. Placers SHALL create or update a Fulfillment Task to indicate cancellation, in  addition to updating the ServiceRequest.status. 
  
-Also note that even once a Coordination Task is in-progress, Fillers may choose to immediately accept requests for cancellation per business agreements; user input at the Fulfiller is not required.  
+Also note that even once a Fulfillment Task is in-progress, Fillers may choose to immediately accept requests for cancellation per business agreements; user input at the Fulfiller is not required.  
 
 
 Upon receiving the request, the filler accepts or rejects the cancellation by updating the Fulfillment Cancellation Request Task `.status`.  
 
-The filler may accept or reject that Cancellation by updating the Fulfillment Cancellation Request Task.status to Accepted or Rejected, and they MAY update the Coordination Task to On Hold.  
+The filler may accept or reject that Cancellation by updating the Fulfillment Cancellation Request Task.status to Accepted or Rejected, and they MAY update the Fulfillment Task to On Hold.  
  
-* Before there is a Coordination Task, the Placer MAY simply change the request.status.  
-* When there is already a Coordination Task, it is necessary to cancel the Coordination Task by issuing a Fulfillment Cancellation Request Task or setting Coordination Task.status directly to Cancelled.
+* Before there is a Fulfillment Task, the Placer MAY simply change the request.status.  
+* When there is already a Fulfillment Task, it is necessary to cancel the Fulfillment Task by issuing a Fulfillment Cancellation Request Task or setting Fulfillment Task.status directly to Cancelled.
   
 
 <a name="authCancel"></a>
@@ -65,7 +65,7 @@ Request Resource:
     * id: serviceRequest1 
     * status: active
     * intent: order
-Coordination Task:
+Fulfillment Task:
     * status: rejected/cancelled/failed
     * focus: serviceRequest1
 Order Change Request Task:
@@ -153,14 +153,14 @@ A Placer may accept that proposal by:
 
 Fulfillers, as specialists, may elect to perform a more specific service than what was originally requested by a Placer. For example, a protocolling radiologist may determine that a request for imaging should be performed as a specific procedure. The more specific service may or may not be of interest to the Placer. If the Fulfiller needs to surface the Request corresponding to the more specific service they will perform, they may create a new Request with Request.basedOn referencing the Placer’s Request. 
 
-Any output generated from this new service may still be linked in the Task.output of the shared Coordination Task. Additionally, the output may be linked back to the original Request by following the chain of references.
+Any output generated from this new service may still be linked in the Task.output of the shared Fulfillment Task. Additionally, the output may be linked back to the original Request by following the chain of references.
 
 Such a scenario may also occur in the case that a procedure could not be completed as originally ordered. For example, if a request is created that a patient undergo a Nuclear Medicine rest/stress test, in some circumstances a patient may only be able to perform the rest portion. 
 
 ### Fulfiller Unable to Perform:
 In some scenarios, a Fulfiller who initially accepted a request finds that they can no longer perform the requested service. Examples include when a specimen is dropped or if a bed in a long term care facility didn’t become available when expected. 
 
-Such scenarios may be represented like the below. The Fulfiller may update their shared Coordination Task to indicate that the attempt failed. A Placer may then decide whether to cancel the request, to initiate Tasks to others to fulfill the request, etc.
+Such scenarios may be represented like the below. The Fulfiller may update their shared Fulfillment Task to indicate that the attempt failed. A Placer may then decide whether to cancel the request, to initiate Tasks to others to fulfill the request, etc.
 ```
 Request Resource:
     *  Status: active
