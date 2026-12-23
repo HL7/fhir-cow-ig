@@ -14,6 +14,10 @@
 <artifact id="Parameters/cow-notification-status-example" key="Parameters-cow-notification-status-example" name="COW Notification Status"/>
 <artifact id="Bundle/cow-notification-status-only-example" key="Bundle-cow-notification-status-only-example" name="COW Notification: Status with Focus only"/>
 <artifact id="ServiceRequest/cow-service-request-example" key="ServiceRequest-cow-service-request-example" name="COW Service Request"/>
+<artifact id="Task/cow-order-change-request-task-change-example" key="Task-cow-order-change-request-task-change-example" name="COW Order Change Request Task: change"/>
+<artifact id="Task/cow-order-change-request-task-replace-example" key="Task-cow-order-change-request-task-replace-example" name="COW Order Change Request Task: replace"/>
+<artifact id="ServiceRequest/cow-service-request-change-proposal-example" key="ServiceRequest-cow-service-request-change-proposal-example" name="COW Service Request: proposed change"/>
+<artifact id="ServiceRequest/cow-service-request-alternative-proposal-example" key="ServiceRequest-cow-service-request-alternative-proposal-example" name="COW Service Request: proposed alternative"/>
 <artifact id="StructureDefinition/cow-subscription-notification" key="StructureDefinition-cow-subscription-notification" name="COW Subscription Notification"/>
 <artifact id="StructureDefinition/cow-subscription-status" key="StructureDefinition-cow-subscription-status" name="COW Subscription Status"/>
 <artifact deprecated="true" id="CodeSystem/business-status" key="CodeSystem-business-status" name="Clinical Order Workflow Example Codes"/>
@@ -26,9 +30,9 @@
 <artifact id="ActorDefinition/filler" key="ActorDefinition-filler" name="Fulfiller"/>
 <artifact id="StructureDefinition/cancellation-request-task" key="StructureDefinition-cancellation-request-task" name="Fulfillment Cancellation Request Task"/>
 <artifact id="SearchParameter/group-or-identifier" key="SearchParameter-group-or-identifier" name="GroupOrIdentifier"/>
-<artifact id="StructureDefinition/order-status-change-request-task" key="StructureDefinition-order-status-change-request-task" name="Order Change Request Task"/>
+<artifact id="StructureDefinition/order-change-request-task" key="StructureDefinition-order-change-request-task" name="Order Change Request Task"/>
 <artifact id="ValueSet/order-notification-status-type" key="ValueSet-order-notification-status-type" name="Order Notification Status Type"/>
-<artifact id="ValueSet/order-status-change-request-code" key="ValueSet-order-status-change-request-code" name="Order Status Change Request Codes"/>
+<artifact id="ValueSet/order-change-request-code" key="ValueSet-order-change-request-code" name="Order Change Request Codes"/>
 <artifact id="ActorDefinition/placer" key="ActorDefinition-placer" name="Placer"/>
 <artifact id="CodeSystem/subscription-notification-status-type" key="CodeSystem-subscription-notification-status-type" name="Subscription Notification Type"/>
 <artifact id="CodeSystem/temp" key="CodeSystem-temp" name="Temp Clinical Order Workflow Business Status Codes"/>

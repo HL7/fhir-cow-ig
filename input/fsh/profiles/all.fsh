@@ -148,15 +148,18 @@ Description: "A task to indicate a Placer-initiated cancellation of a request fu
 * focus only Reference(CoordinationTask)
 
 
-Profile: OrderStatusChangeRequestTask
+Profile: OrderChangeRequestTask
 Parent: Task
-Id: order-status-change-request-task
+Id: order-change-request-task
 Title: "Order Change Request Task"
-Description: "A task to request a change of status of an authorization."
+Description: "A task to request a change to a Request: a change of its status, a change of its content, or its replacement by an alternative Request."
 * code 1..1 MS
-* code from OrderStatusChangeRequestCodes (required)
+* code from OrderChangeRequestCodes (required)
 * focus 1..1 MS
   * ^short = "This can only reference a Request resource"
-  * ^definition = "The Request resource that authorizes a particular service, and whose change of status is requested - for example, a Fulfiller requesting from the Placer to cancel a Request resource."
+  * ^definition = "The Request for which a change is requested - for example, a Fulfiller requesting from the Placer to cancel, change or replace a Request resource."
 * focus only Reference(ServiceRequest or DeviceRequest or MedicationRequest or NutritionOrder or SupplyRequest or VisionPrescription)
+* input
+  * ^short = "For `change` and `replace`: the proposed Request"
+  * ^definition = "For `change` and `replace`, the proposed Request (`intent` = `proposal`): the Request with the requested changes, or the alternative Request."
 
