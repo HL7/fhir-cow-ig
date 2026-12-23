@@ -1,5 +1,10 @@
 This section describes how an order may be cancelled or modified after creation. In this section, the term "Request Resource" refers to one of the request resources that follow the [Request](https://www.hl7.org/fhir/workflow.html#request) pattern. 
 
+Usually only the Placer can modify the Request; others (the Fulfiller, or another stakeholder such as the patient) should ask the Placer, using an [Order Change Request Task](StructureDefinition-order-change-request-task.html). Such a Task can ask for:
+* a change of the status of the Request: `Task.code` is `abort`, `suspend`, `resume` or `mark-complete`;
+* a change of the content of the Request: `Task.code` is `change`, and `Task.input` holds the proposed Request;
+* the replacement of the Request by an alternative: `Task.code` is `replace`, and `Task.input` holds the proposed alternative Request.
+
 This guide requires that in circumstances where FHIR servers are prevalent and where resources are discoverable, the Request resource that serves as the source-of-truth for the exchange SHALL be hosted on a FHIR server under the authority of the system from which it originated. Each party involved in an order, referral, or Transfer workflow may of course have their own internal representation as well. Actors SHOULD indicate if their own representation of a resource is not ‘primary’, however. 
 
 A Request resource SHALL only ever be directly modified by the party which instantiated that resource. 
@@ -53,7 +58,7 @@ The filler may accept or reject that Cancellation by updating the Fulfillment Ca
 
 <a name="authCancel"></a>
 ### Fulfiller request to cancel the Request
-In some cases a Fulfiller may determine that the authorization for a service for a particular patient is inappropriate or even dangerous. Since the Request resource that authorizes the service is only modifiable by the Placer, the Fulfiller uses an [Order Change Request Task](StructureDefinition-order-status-change-request-task.html) with a code of `abort` to request from the Placer to cancel their request.
+In some cases a Fulfiller may determine that the authorization for a service for a particular patient is inappropriate or even dangerous. Since the Request resource that authorizes the service is only modifiable by the Placer, the Fulfiller uses an [Order Change Request Task](StructureDefinition-order-change-request-task.html) with a code of `abort` to request from the Placer to cancel their request.
 
 ```
 Request Resource:
@@ -97,7 +102,7 @@ Request Resource:
 If Fulfillers feel that no actor should fulfill a request, they may additionally send a proposal back to the Placer with:
 
 ```
-AuthorizationCancellationRequest Task:
+OrderChangeRequest Task:
     * Status: Requested
     * Code: Abort
     * Intent: Proposal
@@ -128,6 +133,16 @@ Task:
 Request Resource (proposed):
     * Status: active
     * Intent: Proposal
+```
+
+Instead of declining, the Fulfiller may send an [Order Change Request Task](StructureDefinition-order-change-request-task.html) with a code of `replace` and the proposed Request in `Task.input`, to ask the Placer for a decision without declining:
+
+```
+Order Change Request Task:
+    * Status: requested
+    * Code: replace
+    * Focus: initial-request
+    * Input: the proposed Request
 ```
 
 A Placer may accept that proposal by:
