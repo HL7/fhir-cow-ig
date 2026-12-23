@@ -11,7 +11,7 @@ As general guidance, this guide recommends that [Request resource].replaces be u
 <a name="fulfCancel"></a>
 ### Placer Initiated Cancellations
 
-This is equivalent to the normal flow through the step that an intended performer has been selected. In this flow, a Placer sends a cancellation request to the Fulfiller via a [Fulfillment Cancellation Request Task](StructureDefinition-cancellation-request-task.html) - having a status of “Requested” and a code of “Abort”. This satisfies a requirement of the FHIR Task State Machine that a task may not move from in-progress to cancelled. 
+This is equivalent to the normal flow through the step that an intended performer has been selected. In this flow, a Placer sends a cancellation request to the Fulfiller via a [Fulfillment Cancellation Request Task](StructureDefinition-cancellation-request-task.html) - having a status of “Requested” and a code of “Abort”. 
 
 
 Usually, until the Fulfiller begins work (indicated by updating the Coordination Task to a status of in-progress), the Placer may cancel that request by directly updating the Coordination `Task.status` to cancelled. In some cases the Placer may be allowed to directly update the Coordination `Task.status` to cancelled even after the work has started; this is valid from a FHIR Workflow perspective. Parties MAY determine by business agreement when there should be agreement or other coordination involved in cancelling the fulfillment of a request. This can be managed using a Fulfillment Cancellation Request Task, with `.code` set to `abort`, a `.status` of `requested`, and the original Coordination Task in focus.
