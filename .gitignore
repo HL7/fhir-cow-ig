@@ -5,3 +5,8 @@ Thumbs.db
 /output
 /temp
 /template
+# IG Publisher scripts: not kept in the repository (the ci-build refuses to build an IG that has them)
+/_build.*
+/_gencontinuous.*
+/_genonce.*
+/_updatePublisher.*
