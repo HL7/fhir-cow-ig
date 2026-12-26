@@ -79,6 +79,9 @@ pages:
   workflow-state-overview.md:
     title: Workflow State Overview
     generation: markdown
+  fhir-versions.md:
+    title: FHIR Version Considerations
+    generation: markdown
   workflow-patterns.md:
     title: Workflow Patterns
     generation: markdown
@@ -205,6 +208,7 @@ menu:
     Core Concepts: core-concepts.html
     Requests, Events, and Tasks: requests-events-tasks.html
     Workflow States: workflow-state-overview.html
+    FHIR Version Considerations: fhir-versions.html
   Workflow Patterns: 
     Overview of Workflow Patterns: workflow-patterns.html
     # Fulfiller Selection:
