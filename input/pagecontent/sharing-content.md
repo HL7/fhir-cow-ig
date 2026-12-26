@@ -71,7 +71,7 @@ These intended CC recipients may be communicated via [CommunicationRequest resou
 
 ### Task inputs and outputs
 
-Outcomes of an execution can be referenced in the execution results (e.g. DiagnosticReport), or in the Task. The outputs that fulfill a request, such as a DiagnosticReport or a Procedure, should be in the Coordination `Task.output`.
+Outcomes of an execution can be referenced in the execution results (e.g. DiagnosticReport), or in the Task. The outputs that fulfill a request, such as a DiagnosticReport or a Procedure, should be in the Fulfillment `Task.output`.
 
 Many services will require the generation of intermediate records. A sub-task that generates some records (e.g. filling a form, capturing Consent) should include that as their `Task.output`. These sub-tasks may link back to the original Fulfillment Task. Such outcomes MAY be included in the Fulfillment Task.
 
