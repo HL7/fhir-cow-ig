@@ -13,9 +13,9 @@ The Task resource can convey the information for facilitating, steering or docum
   - In R4 and later the `.owner` on `Task`
 
 This Implementation Guide introduces three specific types of Task that are important for the execution of workflows:
-* **Coordination Task** - the preferred way to keep track of statuses, and requested and performed activities (see [profile](StructureDefinition-coordination-task.html)).
-* **Fulfillment Cancellation Request Task** - the preferred way to request cancellation of a Coordination Task (see [profile](StructureDefinition-cancellation-request-task.html)).  
-* **Order Change Request Task** - the preferred way to request a change of status of a Request, such as abort, suspend, resume, or mark complete (see [profile](StructureDefinition-order-status-change-request-task.html)).  
+* **Fulfillment Task** - the preferred way to keep track of statuses, and requested and performed activities (see [profile](StructureDefinition-fulfillment-task.html)).
+* **Fulfillment Cancellation Request Task** - the preferred way to request cancellation of a Fulfillment Task (see [profile](StructureDefinition-cancellation-request-task.html)).  
+* **Order Change Request Task** - the preferred way to request a change of status of a Request, such as abort, suspend, resume, or mark complete, a change of its content, or its replacement by an alternative Request (see [profile](StructureDefinition-order-change-request-task.html)).  
 
 <br>
 
@@ -31,7 +31,7 @@ The Task resource and specifically `Task.businessStatus` is used to track the ac
 ### Focal resource: **`Task.focus`**
 While the main focus of this IG is on Tasks originating from Requests, nothing in this IG prevents Tasks without Requests.
 
-Tasks can be used for tracking and coordinating the execution of requests. `Task.focus` indicates which request is being acted upon by the Task. For a Coordination Task, this will refer to the Request. For a Fulfillment Cancellation Request Task, this will reference the Coordination Task to be cancelled; for an Order Change Request Task, it will reference the Request resource for which a status change is requested; see [Cancelling and Modifying Orders](cancelling-and-modifying-requests.html)   
+Tasks can be used for tracking and coordinating the execution of requests. `Task.focus` indicates which request is being acted upon by the Task. For a Fulfillment Task, this will refer to the Request. For a Fulfillment Cancellation Request Task, this will reference the Fulfillment Task to be cancelled; for an Order Change Request Task, it will reference the Request resource for which a change of status or content, or a replacement, is requested; see [Cancelling and Modifying Orders](cancelling-and-modifying-requests.html)   
 `Task.basedOn` is different: it references a higher-level authorization that led to the creation of the Task, such as a CarePlan or another Request, which is distinct from the Request that the Task seeks to fulfill. The Request being fulfilled is referenced in `Task.focus`, not in `Task.basedOn`.
 
 ### Task.input
@@ -49,7 +49,7 @@ Tasks can be used for tracking and coordinating the execution of requests. `Task
 - etc.
 
 ### Task Completion
-When the _Coordination Task_ is marked as completed, this is a notification for the Placer to take action on the status of the Request. In most cases this means that the Placer is expected to set the `Request.status` to `completed`. Based on business rules and the content of the _Coordination Task_ and its related Resources the Placer may decide (via an automated process, or based on user interaction) to keep the Request active and create a new _Coordination Task_ to continue fulfillment. An example for "requesting" an order to be marked as completed can be done by updating the _Coordination Task_ - set `Task.status` to `completed` and `Task.statusReason` to a code like `order-completion-requested` or similar. 
+When the _Fulfillment Task_ is marked as completed, this is a notification for the Placer to take action on the status of the Request. In most cases this means that the Placer is expected to set the `Request.status` to `completed`. Based on business rules and the content of the _Fulfillment Task_ and its related Resources the Placer may decide (via an automated process, or based on user interaction) to keep the Request active and create a new _Fulfillment Task_ to continue fulfillment. An example for "requesting" an order to be marked as completed can be done by updating the _Fulfillment Task_ - set `Task.status` to `completed` and `Task.statusReason` to a code like `order-completion-requested` or similar. 
 
 ### Coordinating several requests
 The Task resource can be used to coordinate several requests, when they are grouped but not orchestrated (i.e. they are part of the same group, but are not interdependent). 
@@ -57,7 +57,7 @@ The Task resource can be used to coordinate several requests, when they are grou
 In future releases of FHIR, `Task.focus` is planned to expand to 0..* in support of the cases where there is a need to coordinate several requests. For supporting this in R4 and R5, implementers can use a built-in extension mechanism that "imports" an element as an extension. In this case, the task.focus element is imported as an additional extension on Task, thus allowing Task.focus to effectively point to several requests.
 
 ```
-Profile: GroupCoordinationTask
+Profile: GroupFulfillmentTask
 Parent: Task
 * extension contains http://hl7.org/fhir/4.0/StructureDefinition/extension-Task.focus named focus 0..* MS
 ```
@@ -78,11 +78,11 @@ Note to balloters: Throughout this implementation guide there are references to 
 
 ### Mangaging Sub-Tasks in a Workflow
 
-Except for the existence of a Coordination Task, this implementation guide does not impose requirements for what additional Tasks are created in a workflow or when this occurs. Authors of workflow-specific implementation guides may choose to define this.
+Except for the existence of a Fulfillment Task, this implementation guide does not impose requirements for what additional Tasks are created in a workflow or when this occurs. Authors of workflow-specific implementation guides may choose to define this.
 
 Implementation guide authors should be aware of three points when specifying further Tasks:
 
 1. The `Task.owner` element represents the party who currently has the baton for the Task. `Task.performer` represents parties who were previously involved in performing the request. If a workflow requires that is needed to tie actors to particular `Task.outputs` or workflow events, multiple Tasks can be beneficial.  
-2. Sub-tasks that are created in relation to the overall Coordination Task SHOULD refer back to the Coordination Task via `Task.partOf`.  
-3. The Placer may not need details on all of the individual steps taken by the Fulfiller. Parties are encouraged to ensure that a workflow's overall status of execution may be understood from the overall Coordination Task. This includes linking any Event outputs resulting from the fulfillment of the Request to the Coordination Task's `Task.output`. This could include, for example, DiagnosticReports, Procedures, Questionnaires, ImagingStudy resources, etc.
+2. Sub-tasks that are created in relation to the overall Fulfillment Task SHOULD refer back to the Fulfillment Task via `Task.partOf`.  
+3. The Placer may not need details on all of the individual steps taken by the Fulfiller. Parties are encouraged to ensure that a workflow's overall status of execution may be understood from the overall Fulfillment Task. This includes linking any Event outputs resulting from the fulfillment of the Request to the Fulfillment Task's `Task.output`. This could include, for example, DiagnosticReports, Procedures, Questionnaires, ImagingStudy resources, etc.
 

@@ -137,6 +137,14 @@ Examples:
 
 {% include img.html img="request-patient.png" %}
 
+The workflow states for this pattern (see also [Workflow State Overview](workflow-state-overview.html)):
+
+| Workflow State to Represent | Request resource representation |Task resource representation | Event resources representation | Descriptions |
+| ----------------------------- | -----------------------------| -----------------------------| -----------------------------| -----------------------------| 
+| Request Placed (no designated performer) | Request:<br>- Status: active<br>- Intent: order<br>- 0..* SupportingInfo | Task:<br>- Status: requested<br>- Focus: [the Request]<br>- Performer: [null]<br>- Code: fulfill<br>- Intent: order<br>- 0..* Input | *Not relevant* | This state represents the situation that a request is authorized and the patient could select the potential fulfiller. |
+| Performer Selected by Patient | Request:<br>- Status: active<br>- Intent: order | Task:<br>- Status: requested<br>- Performer: [the Fulfiller selected by the patient]<br>- Code: fulfill<br>- Intent: order | *Not relevant* | This state represents the situation when the patient selected the fulfiller. |
+{: .grid .table-striped}
+
 #### Example with Subscriptions with Task at Fulfiller
 
 <div class="panel panel-default">
@@ -222,6 +230,16 @@ The requestor and the patient may then review the information received from pote
   </div>
 </div>
 
+The workflow states for this pattern (see also [Workflow State Overview](workflow-state-overview.html)):
+
+| Workflow State to Represent | Request resource representation |Task resource representation | Event resources representation | Descriptions |
+| ----------------------------- | -----------------------------| -----------------------------| -----------------------------| -----------------------------| 
+| Request Placed and Multiple Potential Performers Notified | Request:<br>- Status: active<br>- Intent: order | 1..* Tasks:<br>- Status: requested<br>- Performer: [specified]<br>- Code: request-fulfillment<br>- Intent: order | *Not relevant* | This state represents the situation that a request is in a competitive bidding process, where multiple potential fulfillers bid for the fulfillment. |
+| Potential Fulfiller Awaiting Information | Request:<br>- Status: active<br>- Intent: order | 1 Task:<br>- Status: received<br>- BusinessStatus: Awaiting Information<br>- StatusReason/ReasonReference: [details on the information needed]<br>- Performer: [specified]<br>- Code: fulfill<br>- Intent: order<br><br>0..* Tasks for other potential Fulfillers still seeking fulfillment | *Not relevant* | This state represents the situation when a fulfiller is waiting for additional information. StatusReason/ReasonReference should be used to communicate what information is needed to continue. |
+| Fulfiller Accepted | Request:<br>- Status: active<br>- Intent: order | 1..* Task:<br>- Status: accepted<br>- Performer: [specified]<br>- Code: request-fulfillment<br>- Intent: order | *Not relevant* | This state represents the situation when a potential fulfiller has indicated the willingness to perform the service, and provided a 'bid' with details, such as when they could start. |
+| Fulfiller Selected | Request:<br>- Status: active<br>- Intent: order | 1 Task:<br>- Status: accepted<br>- BusinessStatus: selected<br>- Performer: [specified]<br>- Code: fulfill<br>- Intent: order<br><br>0..* Task:<br>- Status: cancelled<br>- StatusReason: not selected<br>- Performer: [specified]<br>- Code: fulfill<br>- Intent: order | *Not relevant* | This state represents the situation when a placer (perhaps together with the patient) has reviewed one or more bids and selected one. |
+{: .grid .table-striped}
+
 <hr>
 
 
@@ -243,7 +261,7 @@ In the second flow, the coordinator may identify relevant service providers, tri
 
 Other IGs may build on top of this to include details of the endpoint discovery, handling holds the coordinator may place on an assigned Fulfiller, tracking authorization from a coordinator, etc. 
 
-Similar flows may be constructed using FHIR messaging or using FHIR Subscriptions with the shared coordination Task hosted at the Placer. 
+Similar flows may be constructed using FHIR messaging or using FHIR Subscriptions with the shared Fulfillment Task hosted at the Placer. 
 
 <div class="panel panel-default">
   <div class="panel-heading">

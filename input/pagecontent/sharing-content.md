@@ -19,11 +19,11 @@ Other bundling mechanisms are out of scope of this IG.
 
 #### Provided by placer unsolicited
 
-Placers may provide supporting information alongside a request or its coordination task. As a guide, if the supporting information relates to why the request was authorized or what is authorized, it is associated with the Request resource (via `Request.supportingInfo`). Conversely, if the supporting information relates to how the request should be fulfilled, it is supplied with the Task (via `Task.input`).
+Placers may provide supporting information alongside a request or its Fulfillment Task. As a guide, if the supporting information relates to why the request was authorized or what is authorized, it is associated with the Request resource (via `Request.supportingInfo`). Conversely, if the supporting information relates to how the request should be fulfilled, it is supplied with the Task (via `Task.input`).
 
 For example, a Placer may wish to indicate that they received confirmation from a Payer that they would pay for a given service, and this may have impacted their choice of treatment — this context relates to the authorization itself. If a Placer has collected a Specimen that they expect a Fulfiller will use to perform a Lab Test, this relates to how the request is fulfilled and would be supplied with the Task.
 
-Fulfiller systems may also update the Coordination Task's inputs with details of how they are fulfilling the request. For example, a Fulfiller may ask that a patient complete a Questionnaire and then track that this was used as input for their fulfillment of the related Request.
+Fulfiller systems may also update the Fulfillment Task's inputs with details of how they are fulfilling the request. For example, a Fulfiller may ask that a patient complete a Questionnaire and then track that this was used as input for their fulfillment of the related Request.
 
 #### Request for additional information by fulfiller
 
@@ -48,7 +48,7 @@ Many types of referrals and orders will involve the creation of output resources
 
 This section provides basic guidance for how these outputs may be communicated between the Fulfiller and the Placer. 
 
-Generally, the creator of an output  will make a resource representing that output available on their FHIR server and provide a reference in the shared Coordination Task's Task.output, wherever that coordinating Task is hosted.
+Generally, the creator of an output  will make a resource representing that output available on their FHIR server and provide a reference in the shared Fulfillment Task's Task.output, wherever that coordinating Task is hosted.
 
 Placers may choose to create their own local representation of that content, and additionally, to host their own copy of that content on their own FHIR server so that its information is discoverable for others involved in a patient's care. Provenance FHIR resources MAY be used to indicate that the originator of the latest version of the Output is the owner, though note that many Event resources will already implicitly indicate their source (such as in DiagnosticReport.performer and .resultsInterpreter).
 
@@ -71,9 +71,9 @@ These intended CC recipients may be communicated via [CommunicationRequest resou
 
 ### Task inputs and outputs
 
-Outcomes of an execution can be referenced in the execution results (e.g. DiagnosticReport), or in the Task. The outputs that fulfill a request, such as a DiagnosticReport or a Procedure, should be in the Coordination `Task.output`.
+Outcomes of an execution can be referenced in the execution results (e.g. DiagnosticReport), or in the Task. The outputs that fulfill a request, such as a DiagnosticReport or a Procedure, should be in the Fulfillment `Task.output`.
 
-Many services will require the generation of intermediate records. A sub-task that generates some records (e.g. filling a form, capturing Consent) should include that as their `Task.output`. These sub-tasks may link back to the original Coordination Task. Such outcomes MAY be included in the Coordination Task.
+Many services will require the generation of intermediate records. A sub-task that generates some records (e.g. filling a form, capturing Consent) should include that as their `Task.output`. These sub-tasks may link back to the original Fulfillment Task. Such outcomes MAY be included in the Fulfillment Task.
 
 The core principles for using `Task.input` and `Task.output` are the following:
 * **`Task.input`:** Existing record or prerequisite data required to execute a specific task belongs in `Task.input`.
@@ -83,11 +83,11 @@ The core principles for using `Task.input` and `Task.output` are the following:
 
 This also applies across different levels of Tasks:
 * When an intermediate sub-task executes (e.g., collecting a specimen, gathering patient consent, completing a screening form), the resulting artifact is recorded as `Task.output` on that sub-task.
-* At the coordination (parent) Task level, that same artifact functions as a prerequisite. Therefore, it can optionally be referenced in the parent Task's `Task.input` as a matter of workflow convention and convenience, preventing systems from having to traverse the entire `Task.partOf` hierarchy to find critical information.
+* At the Fulfillment (parent) Task level, that same artifact functions as a prerequisite. Therefore, it can optionally be referenced in the parent Task's `Task.input` as a matter of workflow convention and convenience, preventing systems from having to traverse the entire `Task.partOf` hierarchy to find critical information.
 
 Examples:
-* **MRI:** a ServiceRequest for an MRI, and a Coordination Task "Get me a result for MRI". A sub-task "Check MRI safe" has the completed MRI screening form as its `Task.output`. The Coordination Task's `Task.output` is the DiagnosticReport and ImagingStudy. Optionally, the screening form is also in the Coordination Task's `Task.input`, so it can be found without traversing the Task hierarchy.
-* **Surgery:** a ServiceRequest for surgery, and a Coordination Task "Perform surgery". A sub-task "Collect consent" has the collected consent as its `Task.output`. The Coordination Task's `Task.output` is the Procedure and the procedure note. Optionally, the consent is also in the Coordination Task's `Task.input`, so it can be found without traversing the full Task hierarchy. The Placer is only expected to need to look at the top-level Tasks.
+* **MRI:** a ServiceRequest for an MRI, and a Fulfillment Task "Get me a result for MRI". A sub-task "Check MRI safe" has the completed MRI screening form as its `Task.output`. The Fulfillment Task's `Task.output` is the DiagnosticReport and ImagingStudy. Optionally, the screening form is also in the Fulfillment Task's `Task.input`, so it can be found without traversing the Task hierarchy.
+* **Surgery:** a ServiceRequest for surgery, and a Fulfillment Task "Perform surgery". A sub-task "Collect consent" has the collected consent as its `Task.output`. The Fulfillment Task's `Task.output` is the Procedure and the procedure note. Optionally, the consent is also in the Fulfillment Task's `Task.input`, so it can be found without traversing the full Task hierarchy. The Placer is only expected to need to look at the top-level Tasks.
 * **Hemolyzed specimen:** if a specimen is an input, it is always an input to the execution. The Observation that says "specimen is hemolyzed" is an output.
 
 ### Effect of intermediaries
