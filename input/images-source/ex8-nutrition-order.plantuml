@@ -31,7 +31,7 @@ end note
 end
 
 group Request fulfillment
-Placer -> Dietary: POST **Coordination Task**
+Placer -> Dietary: POST **Fulfillment Task**
 note right <<resource>> #pink
 **Task**
 |_ .id = **task-1**
@@ -83,7 +83,7 @@ note left <<resource>> #lightgreen
 |_ .status = **on-hold**
 |_ ...
 end note
-Placer -> Dietary: PUT **Coordination Task**
+Placer -> Dietary: PUT **Fulfillment Task**
 note right <<resource>> #pink
 **Task**
 |_ .status = **on-hold**
@@ -101,7 +101,7 @@ note left <<resource>> #lightgreen
 |_ .status = **active**
 |_ ...
 end note
-Placer -> Dietary: PUT **Coordination Task**
+Placer -> Dietary: PUT **Fulfillment Task**
 note right <<resource>> #pink
 **Task**
 |_ .status = **in-progress**
