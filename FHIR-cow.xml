@@ -61,5 +61,6 @@
 <page key="tracking-progress" name="Tracking Workflow Progress"/>
 <page deprecated="true" key="using-task" name="Using Task"/>
 <page key="workflow-patterns" name="Workflow Patterns"/>
+<page key="fhir-versions" name="FHIR Version Considerations"/>
 <page key="workflow-state-overview" name="Workflow State Overview"/>
 </specification>
