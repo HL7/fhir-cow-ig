@@ -12,13 +12,13 @@ The Task resource can convey the information for facilitating, steering or docum
 - Owner - the entity that is responsible for the executing, delegating, rejecting...
   - In R4 and later the `.owner` on `Task`
 
-This Implementation Guide introduces three specific types of Task that are important for the execution of workflows. The table gives, for each Task, its purpose, who creates it, who acts on it (`Task.owner`), its focus (`Task.focus`), and where it is described:
+This Implementation Guide introduces three specific types of Task that are important for the execution of workflows. The table gives, for each Task, its purpose, who creates it, who acts on it (`Task.owner`), its focus (`Task.focus`), and the pages where it is described:
 
-| Task | Purpose | Created by | Acted on by (`Task.owner`) | Focus (`Task.focus`) | Profile and pattern |
+| Task | Purpose | Created by | Acted on by (`Task.owner`) | Focus (`Task.focus`) | Described in |
 |---|---|---|---|---|---|
-| **Fulfillment Task** | The preferred way to keep track of statuses, and requested and performed activities. | The Placer | The Fulfiller, once known (the Fulfiller may be yet to be determined) | The Request being fulfilled | [Profile](StructureDefinition-fulfillment-task.html); [Order Initiation](order-initiation.html), [Fulfiller Determination](fulfiller-determination.html), [Tracking Workflow Progress](tracking-progress.html) |
-| **Fulfillment Cancellation Request Task** | The preferred way to request cancellation of a Fulfillment Task. | The Placer | The Fulfiller | The Fulfillment Task to be cancelled | [Profile](StructureDefinition-cancellation-request-task.html); [Cancelling and Modifying Orders](cancelling-and-modifying-requests.html) |
-| **Order Change Request Task** | The preferred way to request a change of status of a Request, such as abort, suspend, resume, or mark complete, a change of its content, or its replacement by an alternative Request. | The Fulfiller, or another stakeholder such as the patient | The Placer | The Request for which a change is requested | [Profile](StructureDefinition-order-change-request-task.html); [Cancelling and Modifying Orders](cancelling-and-modifying-requests.html) |
+| **[Fulfillment Task](StructureDefinition-fulfillment-task.html)** | The preferred way to keep track of statuses, and requested and performed activities. | The Placer | The Fulfiller, once known (the Fulfiller may be yet to be determined) | The Request being fulfilled | [Order Initiation](order-initiation.html), [Fulfiller Determination](fulfiller-determination.html), [Tracking Workflow Progress](tracking-progress.html) |
+| **[Fulfillment Cancellation Request Task](StructureDefinition-cancellation-request-task.html)** | The preferred way to request cancellation of a Fulfillment Task. | The Placer | The Fulfiller | The Fulfillment Task to be cancelled | [Cancelling and Modifying Orders](cancelling-and-modifying-requests.html) |
+| **[Order Change Request Task](StructureDefinition-order-change-request-task.html)** | The preferred way to request a change of status of a Request, such as abort, suspend, resume, or mark complete, a change of its content, or its replacement by an alternative Request. | The Fulfiller, or another stakeholder such as the patient | The Placer | The Request for which a change is requested | [Cancelling and Modifying Orders](cancelling-and-modifying-requests.html) |
 {:.grid}
 
 <br>
