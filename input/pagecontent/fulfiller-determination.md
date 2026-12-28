@@ -243,7 +243,7 @@ In the second flow, the coordinator may identify relevant service providers, tri
 
 Other IGs may build on top of this to include details of the endpoint discovery, handling holds the coordinator may place on an assigned Fulfiller, tracking authorization from a coordinator, etc. 
 
-Similar flows may be constructed using FHIR messaging or using FHIR Subscriptions with the shared coordination Task hosted at the Placer. 
+Similar flows may be constructed using FHIR messaging or using FHIR Subscriptions with the shared Fulfillment Task hosted at the Placer. 
 
 <div class="panel panel-default">
   <div class="panel-heading">

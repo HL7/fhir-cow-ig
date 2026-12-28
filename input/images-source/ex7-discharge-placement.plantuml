@@ -54,7 +54,7 @@ pre-coordination.
 end note
 ||10||
 
-Provider -> Provider: create **Coordination Task A**
+Provider -> Provider: create **Fulfillment Task A**
 Provider -> Facility_A: send SubscriptionStatus\nNotification to Facility A
 note left <<resource>> #pink
 **Task A** 
@@ -70,7 +70,7 @@ end note
 
 ||20||
 
-Provider -> Facility_B: POST **Coordination Task B**
+Provider -> Facility_B: POST **Fulfillment Task B**
 Facility_B <<-> Provider: query for ServiceRequest 12345
 note over Facility_B #lightblue
 **Task B** 
@@ -85,7 +85,7 @@ end note
 
 
 
-Provider -> HC_Provider: POST **Coordination Task C**
+Provider -> HC_Provider: POST **Fulfillment Task C**
 
 
 HC_Provider --> HC_Provider: Evaluate request.\nDetermine no availability.
@@ -140,7 +140,7 @@ Facility_B -> Provider: SubscriptionStatus Notification w/ Task update
 
 Facility_A --> Facility_A: Review request.\nSpawn Tasks in their own\nsystem. Ultimately determine\nthey could accept
 
-Facility_A -> Provider: POST Update to\n**Coordination Task A**
+Facility_A -> Provider: POST Update to\n**Fulfillment Task A**
 
 note right Provider #pink
 **Task A** 
@@ -170,7 +170,7 @@ note right Provider #pink
 |_ ...
 end note 
 
-Provider -> Facility_B: POST Update **Coordination Task B**
+Provider -> Facility_B: POST Update **Fulfillment Task B**
 
 note right <<resource>> #lightblue
 **Task B**
